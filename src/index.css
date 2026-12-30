@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: #08080a;
+  --color-bg-surface: #0d0d0f;
+  --color-bg-card: #141416;
+  --color-border-hairline: #262629;
+  --color-brand-gold: #f5c518;
+  --color-brand-gold-hover: #eab308;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #a1a1aa;
+
+  --font-display: "Barlow Condensed", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-kannada: "Noto Sans Kannada", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #08080a;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    background-color: #08080a;
+    overflow-x: clip;
+  }
+
+  /* Crisp, un-slanted Kannada typography */
+  html[lang="kn"] {
+    font-family: var(--font-kannada);
+  }
+
+  html[lang="kn"] .font-display,
+  html[lang="kn"] h1,
+  html[lang="kn"] h2,
+  html[lang="kn"] h3 {
+    font-family: var(--font-kannada);
+    font-style: normal !important;
+    letter-spacing: 0 !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f5c518;
+    outline-offset: 2px;
+  }
+}
+
+/* Athletic display heading helper */
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+}
+
+html[lang="kn"] .heading-display {
+  font-family: var(--font-kannada);
+  font-style: normal;
+  font-weight: 700;
+  text-transform: none;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* Subtle gold edge slant for About gym image */
+.about-slant-clip {
+  clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
+}
+
+@media (max-width: 1023px) {
+  .about-slant-clip {
+    clip-path: none;
+  }
+}
+
+/* Vertical edge tagline */
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262629;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Custom dark-and-gold range slider for BMI calculator */
+.rf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #262629;
+  outline: none;
+  cursor: pointer;
+}
+
+.rf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #f5c518;
+  border: 2px solid #08080a;
+  box-shadow: 0 0 0 1px #f5c518;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.rf-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.rf-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #f5c518;
+  border: 2px solid #08080a;
+  box-shadow: 0 0 0 1px #f5c518;
+  cursor: pointer;
+}
+
+.rf-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #f5c518;
+  outline-offset: 3px;
+}
+
+/* Ink-friendly printable Paper Confirmation Slip */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-slip #app-shell,
+  body.printing-slip .no-print {
+    display: none !important;
+  }
+
+  body.printing-slip #join-slip-modal-overlay {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  body.printing-slip #join-slip-modal-panel {
+    position: static !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-slip #paper-confirmation-slip {
+    border: 2px solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  body.printing-slip #paper-confirmation-slip * {
+    color: #111111 !important;
+    background: transparent !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+
+  body.printing-slip #paper-confirmation-slip .slip-print-badge {
+    border: 1.5px solid #000000 !important;
+    font-weight: 700 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
