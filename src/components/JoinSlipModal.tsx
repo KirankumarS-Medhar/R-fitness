@@ -466,7 +466,7 @@ export function JoinSlipModal({
 
         {/* Step B: Printable Paper Confirmation Slip */}
         {step === 'slip' && lead && (
-          <div className="space-y-4 p-5 sm:p-6">
+          <div className="space-y-4 p-5 sm:p-6 print:space-y-0 print:p-0">
             <div
               id="paper-confirmation-slip"
               className="border border-[#F5C518]/70 bg-[#141416] p-5 sm:p-6"

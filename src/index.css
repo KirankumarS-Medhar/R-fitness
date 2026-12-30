@@ -145,18 +145,51 @@ html[lang="kn"] .heading-display {
   outline-offset: 3px;
 }
 
-/* Ink-friendly printable Paper Confirmation Slip */
+/* Hide native number spinners where custom +/- steppers are used */
+.rf-no-spinner::-webkit-outer-spin-button,
+.rf-no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.rf-no-spinner[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Keep Chrome / Android autofill aligned with dark luxury inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0d0d0f inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Ink-friendly single-page printable Paper Confirmation Slip */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 14mm;
+    margin: 10mm;
   }
 
   html,
-  body {
+  body,
+  #root {
     background: #ffffff !important;
     color: #000000 !important;
     overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   body.printing-slip #app-shell,
@@ -169,6 +202,10 @@ html[lang="kn"] .heading-display {
     display: block !important;
     background: #ffffff !important;
     padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
     backdrop-filter: none !important;
   }
 
@@ -177,11 +214,20 @@ html[lang="kn"] .heading-display {
     max-height: none !important;
     max-width: 100% !important;
     width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
     color: #000000 !important;
     overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.printing-slip #join-slip-modal-panel > div {
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   body.printing-slip #paper-confirmation-slip {
@@ -189,7 +235,12 @@ html[lang="kn"] .heading-display {
     background: #ffffff !important;
     color: #000000 !important;
     box-shadow: none !important;
-    page-break-inside: avoid;
+    padding: 16px !important;
+    margin: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
 
   body.printing-slip #paper-confirmation-slip * {

@@ -92,14 +92,14 @@ export function ProgramsSection({
               />
             </div>
 
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 py-0.5">
               <p className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[#F5C518]">
                 {t(program.shortTag)}
               </p>
-              <h3 className="mt-0.5 truncate text-[15px] font-bold text-white">
+              <h3 className="mt-0.5 line-clamp-2 text-[14.5px] font-bold leading-snug text-white">
                 {t(program.title)}
               </h3>
-              <p className="mt-0.5 line-clamp-1 text-[12px] text-[#A1A1AA]">
+              <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-[#A1A1AA]">
                 {t(program.summary)}
               </p>
             </div>

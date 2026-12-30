@@ -61,7 +61,7 @@ export const SITE_ASSETS = {
  * Adjust these percentages if replacing `public/images/hero-athlete.jpg`.
  */
 export const HERO_OBJECT_POSITION = {
-  mobile: '56% 18%',
+  mobile: '58% 16%',
   desktop: '68% 18%',
 } as const;
 

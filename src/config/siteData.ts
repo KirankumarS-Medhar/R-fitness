@@ -128,8 +128,7 @@ export const GYM_INFO = {
   whatsappBaseUrl: 'https://wa.me/918123806418',
   googleRating: '4.9',
   reviewCount: '900',
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=R+FITNESS+PB+Rd+Opp+SBI+Bank+Harihar+Karnataka+577601',
+  mapsUrl: 'https://share.google/cshbq4B4BkAnWSqoj',
   timings: {
     en: 'Mon–Sat: 5:00 AM – 12:00 PM & 5:00 PM – 10:00 PM · Sun Closed',
     kn: 'ಸೋಮ–ಶನಿ: ಬೆ. 5:00 – ಮ. 12:00 & ಸಂ. 5:00 – ರಾ. 10:00 · ಭಾನುವಾರ ರಜೆ',
@@ -214,8 +213,8 @@ export const HERO_COPY = {
         kn: 'ಆರಾಮ, ಖಾಸಗಿತನ ಮತ್ತು ತರಬೇತುದಾರರ ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ಪ್ರತ್ಯೇಕ ವ್ಯಾಯಾಮ ಸ್ಥಳ.',
       },
       image: SITE_ASSETS.ladiesZone,
-      objectPositionMobile: 'center 20%',
-      objectPositionDesktop: '70% 18%',
+      objectPositionMobile: 'center 22%',
+      objectPositionDesktop: '74% 18%',
       primaryCta: { en: 'ENQUIRE ON WHATSAPP', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ' },
       primaryHref: buildWhatsAppUrl(
         'Hello R FITNESS Harihar! I would like details about the Separate Safe Workout Area for Women and timings.',
@@ -978,11 +977,17 @@ export const BMI_COPY = {
     kn: 'ನಿಮ್ಮ ಎತ್ತರ ಮತ್ತು ತೂಕವನ್ನು ಬಳಸಿ ತಕ್ಷಣವೇ BMI ತಿಳಿಯಿರಿ ಮತ್ತು ನಮ್ಮ ತರಬೇತುದಾರರೊಂದಿಗೆ ಚರ್ಚಿಸಲು ಸೂಕ್ತ ತರಬೇತಿಯನ್ನು ನೋಡಿ.',
   },
   unitLabel: { en: 'Unit: Metric (cm / kg)', kn: 'ಮಾನ: ಮೆಟ್ರಿಕ್ (cm / kg)' },
+  unitCm: { en: 'cm', kn: 'cm' },
+  unitFtIn: { en: 'ft / in', kn: 'ft / in' },
   heightLabel: { en: 'Height', kn: 'ಎತ್ತರ' },
   weightLabel: { en: 'Weight', kn: 'ತೂಕ' },
   heightError: {
     en: 'Enter height between 100 and 250 cm.',
     kn: 'ಎತ್ತರವನ್ನು 100 ರಿಂದ 250 cm ಒಳಗೆ ನಮೂದಿಸಿ.',
+  },
+  heightFtInError: {
+    en: 'Enter height between 3 ft 3 in and 8 ft 2 in.',
+    kn: 'ಎತ್ತರವನ್ನು 3 ft 3 in ರಿಂದ 8 ft 2 in ಒಳಗೆ ನಮೂದಿಸಿ.',
   },
   weightError: {
     en: 'Enter weight between 25 and 250 kg.',
@@ -1137,8 +1142,9 @@ export const CONTACT_COPY = {
       kn: '6–9ರಿಂದ ಆರಂಭವಾಗುವ ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',
     },
   },
+  // Owner can later replace with exact `https://www.google.com/maps/embed?pb=...` URL from Google Maps (Share -> Embed a map)
   mapEmbedUrl:
-    'https://maps.google.com/maps?q=R%20FITNESS%20PB%20Rd%20Opp%20SBI%20Bank%20Harihar%20Karnataka%20577601&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    'https://maps.google.com/maps?q=R%20FITNESS%20Gym%20Harihar%20Karnataka%20577601&t=&z=16&ie=UTF8&iwloc=&output=embed',
 } as const;
 
 export const FOOTER_COPY = {

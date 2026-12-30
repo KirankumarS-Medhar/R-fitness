@@ -122,6 +122,12 @@ export function App() {
     setSlipModal({ open: true, planId: id });
   };
 
+  const anyModalOpen =
+    aboutModalOpen ||
+    programModal.open ||
+    selectedTrainerId !== null ||
+    slipModal.open;
+
   if (route === 'owner') {
     return (
       <OwnerDashboard
@@ -132,7 +138,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08080A] text-white">
+    <div className="min-h-screen bg-[#08080A] text-white print:min-h-0 print:bg-white">
       <div id="app-shell">
         <Header
           activeSection={activeSection}
@@ -183,7 +189,7 @@ export function App() {
         </main>
 
         <Footer onOpenOwner={() => navigateTo('/owner')} />
-        <WhatsAppFab />
+        <WhatsAppFab hidden={anyModalOpen} />
       </div>
 
       {/* Modals (outside #app-shell so printable Paper Slip renders cleanly alone) */}
