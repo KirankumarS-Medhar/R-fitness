@@ -22,6 +22,7 @@ interface HeaderProps {
   status: GymStatus;
   onSelectProgram: (id: ProgramId) => void;
   onOpenAllPrograms: () => void;
+  onMobileMenuChange?: (open: boolean) => void;
 }
 
 function BrandLogo() {
@@ -61,6 +62,7 @@ export function Header({
   status,
   onSelectProgram,
   onOpenAllPrograms,
+  onMobileMenuChange,
 }: HeaderProps) {
   const { lang, setLang, toggleLang, t } = useLanguage();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -101,6 +103,11 @@ export function Header({
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [dropdownOpen]);
+
+  // Notify parent when mobile drawer opens/closes (pauses Hero auto-slide)
+  useEffect(() => {
+    onMobileMenuChange?.(mobileOpen);
+  }, [mobileOpen, onMobileMenuChange]);
 
   // Mobile drawer scroll lock, Escape dismiss, and focus handling
   useEffect(() => {

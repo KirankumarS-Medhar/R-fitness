@@ -62,11 +62,12 @@ export function JoinSlipModal({
   const [lead, setLead] = useState<DemoLead | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // Sync selected plan & reset to form whenever opened for a plan
+  // Sync selected plan & reset fresh lead when modal opens
   useEffect(() => {
     if (open) {
       setPlanId(initialPlanId);
       setStep('form');
+      setLead(null);
       setErrors({});
       setCopied(false);
     }
@@ -128,9 +129,10 @@ export function JoinSlipModal({
       return;
     }
 
+    // Reuse existing Ref ID when editing details so localStorage never gets duplicates
     const newLead: DemoLead = {
-      id: generateLeadRefId(),
-      createdAt: new Date().toISOString(),
+      id: lead ? lead.id : generateLeadRefId(),
+      createdAt: lead ? lead.createdAt : new Date().toISOString(),
       name: trimmedName,
       phone: cleanPhone,
       planId: selectedPlan.id,
@@ -140,7 +142,7 @@ export function JoinSlipModal({
       ladiesZone,
       goal,
       language: lang,
-      status: 'pending_desk',
+      status: lead ? lead.status : 'pending_desk',
     };
 
     saveDemoLead(newLead);

@@ -102,6 +102,23 @@ html[lang="kn"] .heading-display {
   background: #3f3f46;
 }
 
+/* Hero active tab auto-advance progress bar */
+@keyframes hero-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-tab-progress-bar {
+  transform-origin: left center;
+  animation-name: hero-tab-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
 /* Custom dark-and-gold range slider for BMI calculator */
 .rf-slider {
   -webkit-appearance: none;

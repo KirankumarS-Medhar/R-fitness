@@ -44,6 +44,7 @@ export function App() {
   const [status, setStatus] = useState<GymStatus>(() => getGymStatusIST());
   const [activeSection, setActiveSection] = useState<string>('home');
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedTrainerId, setSelectedTrainerId] = useState<TrainerId | null>(
     null,
   );
@@ -145,11 +146,12 @@ export function App() {
           status={status}
           onSelectProgram={handleSelectProgram}
           onOpenAllPrograms={handleOpenAllPrograms}
+          onMobileMenuChange={setMobileMenuOpen}
         />
 
         <main>
           {/* Steps 1 & 2: Hero + About + Programs + Ladies Safe Zone */}
-          <Hero status={status} />
+          <Hero status={status} pauseAutoSlide={anyModalOpen || mobileMenuOpen} />
 
           <section
             aria-label="About and Fitness Programs"

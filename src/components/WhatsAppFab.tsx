@@ -15,6 +15,11 @@ function isFormFieldFocused(target: EventTarget | null): boolean {
 export function WhatsAppFab({ hidden = false }: WhatsAppFabProps) {
   const { t } = useLanguage();
   const [inputFocused, setInputFocused] = useState(false);
+  const [hideAtHeroMobile, setHideAtHeroMobile] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.innerWidth < 640 && window.scrollY < 160
+      : false,
+  );
 
   useEffect(() => {
     const onFocusIn = (e: FocusEvent) => {
@@ -27,12 +32,20 @@ export function WhatsAppFab({ hidden = false }: WhatsAppFabProps) {
         setInputFocused(isFormFieldFocused(document.activeElement));
       }, 60);
     };
+    const syncScroll = () => {
+      setHideAtHeroMobile(window.innerWidth < 640 && window.scrollY < 160);
+    };
 
+    syncScroll();
     document.addEventListener('focusin', onFocusIn);
     document.addEventListener('focusout', onFocusOut);
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    window.addEventListener('resize', syncScroll, { passive: true });
     return () => {
       document.removeEventListener('focusin', onFocusIn);
       document.removeEventListener('focusout', onFocusOut);
+      window.removeEventListener('scroll', syncScroll);
+      window.removeEventListener('resize', syncScroll);
     };
   }, []);
 
@@ -44,14 +57,20 @@ export function WhatsAppFab({ hidden = false }: WhatsAppFabProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t(WHATSAPP_FAB_COPY.aria)}
-      className="no-print fixed right-4 bottom-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F5C518] bg-[#08080A] text-[#F5C518] shadow-lg shadow-black/70 transition-colors hover:bg-[#F5C518] hover:text-[#08080A] sm:right-6 sm:bottom-6 sm:h-12 sm:w-auto sm:gap-2 sm:rounded-none sm:px-4"
+      tabIndex={hideAtHeroMobile ? -1 : 0}
+      aria-hidden={hideAtHeroMobile}
+      className={`no-print fixed right-3.5 bottom-3.5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F5C518] bg-[#08080A]/95 text-[#F5C518] shadow-md shadow-black/70 transition-all duration-200 hover:bg-[#F5C518] hover:text-[#08080A] sm:right-6 sm:bottom-6 sm:h-12 sm:w-auto sm:gap-2 sm:rounded-none sm:px-4 sm:opacity-100 sm:pointer-events-auto sm:translate-y-0 ${
+        hideAtHeroMobile
+          ? 'opacity-0 pointer-events-none translate-y-2'
+          : 'opacity-100 pointer-events-auto translate-y-0'
+      }`}
     >
       {/* Crisp recognizable WhatsApp phone-in-bubble SVG */}
       <svg
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
-        className="h-5 w-5 shrink-0"
+        className="h-4.5 w-4.5 shrink-0 sm:h-5 sm:w-5"
       >
         <path
           d="M12 2.25A9.75 9.75 0 0 0 3.55 16.9L2.25 21.75l4.98-1.3A9.75 9.75 0 1 0 12 2.25Z"

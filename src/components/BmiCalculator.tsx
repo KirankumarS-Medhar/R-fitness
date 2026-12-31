@@ -231,7 +231,7 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
         {/* 2-Column Split */}
         <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-12 lg:items-stretch lg:gap-8">
           {/* Left Inputs (6 cols) */}
-          <div className="flex flex-col justify-center space-y-7 border border-[#262629] bg-[#141416] p-5 sm:p-7 lg:col-span-6">
+          <div className="flex flex-col justify-center space-y-7 border border-[#262629] bg-[#141416] p-4 sm:p-7 lg:col-span-6">
             {/* Height Controls */}
             <div style={{ touchAction: 'pan-y' }}>
               <label
@@ -287,7 +287,7 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
                     </button>
                   </div>
 
-                  <div className="mt-4 py-1" style={{ touchAction: 'pan-y' }}>
+                  <div className="mt-5 py-2" style={{ touchAction: 'pan-y' }}>
                     <input
                       type="range"
                       min={HEIGHT_MIN_CM}
@@ -306,19 +306,19 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
                 </>
               ) : (
                 <>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3">
                     {/* Feet stepper box */}
-                    <div className="flex items-stretch gap-1.5">
+                    <div className="flex items-stretch gap-1 sm:gap-1.5">
                       <button
                         type="button"
                         aria-label="Decrease feet"
                         onClick={() => stepFt(-1)}
-                        className="inline-flex h-12 w-10 shrink-0 items-center justify-center border border-[#262629] bg-[#0D0D0F] text-[#F5C518] hover:border-[#F5C518] cursor-pointer"
+                        className="inline-flex h-12 w-8 shrink-0 items-center justify-center border border-[#262629] bg-[#0D0D0F] text-[#F5C518] hover:border-[#F5C518] sm:w-10 cursor-pointer"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
                       <div
-                        className={`flex h-12 flex-1 items-center justify-between border bg-[#0D0D0F] px-2.5 ${
+                        className={`flex h-12 min-w-0 flex-1 items-center justify-center gap-1 border bg-[#0D0D0F] px-1.5 sm:px-2.5 ${
                           heightValid
                             ? 'border-[#262629] focus-within:border-[#F5C518]'
                             : 'border-red-400'
@@ -334,9 +334,9 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
                           value={ftRaw}
                           onChange={(e) => setFtRaw(e.target.value)}
                           aria-label="Height feet"
-                          className="rf-no-spinner w-full bg-transparent text-[18px] font-extrabold tabular-nums text-white focus:outline-none"
+                          className="rf-no-spinner w-full min-w-[3.2ch] bg-transparent text-center text-[16px] font-extrabold tabular-nums text-white focus:outline-none sm:text-[18px]"
                         />
-                        <span className="ml-1 shrink-0 text-[12px] font-bold text-[#F5C518]">
+                        <span className="shrink-0 text-[11px] font-bold text-[#F5C518] sm:text-[12px]">
                           ft
                         </span>
                       </div>
@@ -344,24 +344,24 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
                         type="button"
                         aria-label="Increase feet"
                         onClick={() => stepFt(1)}
-                        className="inline-flex h-12 w-10 shrink-0 items-center justify-center border border-[#262629] bg-[#0D0D0F] text-[#F5C518] hover:border-[#F5C518] cursor-pointer"
+                        className="inline-flex h-12 w-8 shrink-0 items-center justify-center border border-[#262629] bg-[#0D0D0F] text-[#F5C518] hover:border-[#F5C518] sm:w-10 cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
 
                     {/* Inches stepper box */}
-                    <div className="flex items-stretch gap-1.5">
+                    <div className="flex items-stretch gap-1 sm:gap-1.5">
                       <button
                         type="button"
                         aria-label="Decrease inches"
                         onClick={() => stepIn(-1)}
-                        className="inline-flex h-12 w-10 shrink-0 items-center justify-center border border-[#262629] bg-[#0D0D0F] text-[#F5C518] hover:border-[#F5C518] cursor-pointer"
+                        className="inline-flex h-12 w-8 shrink-0 items-center justify-center border border-[#262629] bg-[#0D0D0F] text-[#F5C518] hover:border-[#F5C518] sm:w-10 cursor-pointer"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
                       <div
-                        className={`flex h-12 flex-1 items-center justify-between border bg-[#0D0D0F] px-2.5 ${
+                        className={`flex h-12 min-w-0 flex-1 items-center justify-center gap-1 border bg-[#0D0D0F] px-1.5 sm:px-2.5 ${
                           heightValid
                             ? 'border-[#262629] focus-within:border-[#F5C518]'
                             : 'border-red-400'
@@ -377,9 +377,9 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
                           value={inRaw}
                           onChange={(e) => setInRaw(e.target.value)}
                           aria-label="Height inches"
-                          className="rf-no-spinner w-full bg-transparent text-[18px] font-extrabold tabular-nums text-white focus:outline-none"
+                          className="rf-no-spinner w-full min-w-[3.2ch] bg-transparent text-center text-[16px] font-extrabold tabular-nums text-white focus:outline-none sm:text-[18px]"
                         />
-                        <span className="ml-1 shrink-0 text-[12px] font-bold text-[#F5C518]">
+                        <span className="shrink-0 text-[11px] font-bold text-[#F5C518] sm:text-[12px]">
                           in
                         </span>
                       </div>
@@ -387,7 +387,7 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
                         type="button"
                         aria-label="Increase inches"
                         onClick={() => stepIn(1)}
-                        className="inline-flex h-12 w-10 shrink-0 items-center justify-center border border-[#262629] bg-[#0D0D0F] text-[#F5C518] hover:border-[#F5C518] cursor-pointer"
+                        className="inline-flex h-12 w-8 shrink-0 items-center justify-center border border-[#262629] bg-[#0D0D0F] text-[#F5C518] hover:border-[#F5C518] sm:w-10 cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
@@ -536,7 +536,7 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
                   )}
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] leading-snug text-[#A1A1AA] sm:grid-cols-4 sm:gap-x-2">
+                <div className="mt-3.5 grid grid-cols-2 gap-2 text-[11.5px] leading-snug sm:grid-cols-4">
                   {(
                     [
                       ['underweight', BMI_COPY.categories.underweight],
@@ -544,21 +544,30 @@ export function BmiCalculator({ onOpenProgram }: BmiCalculatorProps) {
                       ['overweight', BMI_COPY.categories.overweight],
                       ['obese', BMI_COPY.categories.obese],
                     ] as const
-                  ).map(([key, item]) => (
-                    <div
-                      key={key}
-                      className={`flex items-baseline justify-between gap-1 sm:flex-col sm:items-start ${
-                        key === categoryKey && bmiValue !== null
-                          ? 'font-semibold text-[#F5C518]'
-                          : ''
-                      }`}
-                    >
-                      <span>{t(item.label)}</span>
-                      <span className="text-[10px] tabular-nums opacity-75">
-                        {item.range}
-                      </span>
-                    </div>
-                  ))}
+                  ).map(([key, item]) => {
+                    const active = key === categoryKey && bmiValue !== null;
+                    return (
+                      <div
+                        key={key}
+                        className={`flex flex-col items-start border px-2.5 py-2 ${
+                          active
+                            ? 'border-[#F5C518]/70 bg-[#F5C518]/10 text-[#F5C518]'
+                            : 'border-[#262629] bg-[#0D0D0F]/70 text-[#A1A1AA]'
+                        }`}
+                      >
+                        <span
+                          className={`text-[11.5px] leading-tight ${
+                            active ? 'font-bold text-[#F5C518]' : 'font-medium text-[#E4E4E7]'
+                          }`}
+                        >
+                          {t(item.label)}
+                        </span>
+                        <span className="mt-0.5 text-[10.5px] tabular-nums opacity-85">
+                          {item.range}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
