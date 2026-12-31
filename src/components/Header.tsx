@@ -28,30 +28,31 @@ interface HeaderProps {
 function BrandLogo() {
   const [logoFailed, setLogoFailed] = useState(false);
 
-  if (!logoFailed) {
-    return (
-      <img
-        src={SITE_ASSETS.gymLogo}
-        alt="R FITNESS Harihar"
-        onError={() => setLogoFailed(true)}
-        className="h-9 w-auto object-contain"
-      />
-    );
-  }
-
   return (
-    <span className="inline-flex items-baseline gap-1.5 select-none">
-      <span
-        className="text-[28px] leading-none font-extrabold italic tracking-tight text-[#F5C518]"
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        R
-      </span>
-      <span
-        className="text-[24px] leading-none font-extrabold italic tracking-wider text-white"
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        FITNESS
+    <span className="inline-flex shrink-0 items-center gap-2 sm:gap-2.5 select-none">
+      {!logoFailed && (
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white p-0.5 ring-1 ring-[#F5C518]/35 sm:h-10 sm:w-10">
+          <img
+            src={SITE_ASSETS.gymLogo}
+            alt="R FITNESS Emblem"
+            onError={() => setLogoFailed(true)}
+            className="h-full w-full object-contain"
+          />
+        </span>
+      )}
+      <span className="inline-flex items-baseline gap-1 whitespace-nowrap">
+        <span
+          className="text-[26px] leading-none font-extrabold italic tracking-tight text-[#F5C518] sm:text-[28px]"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          R
+        </span>
+        <span
+          className="text-[22px] leading-none font-extrabold italic tracking-wider text-white sm:text-[24px]"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          FITNESS
+        </span>
       </span>
     </span>
   );

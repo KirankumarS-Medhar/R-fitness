@@ -14,6 +14,7 @@ import {
   type ProgramModalState,
 } from './components/ProgramModal';
 import { ProgramsSection } from './components/ProgramsSection';
+import { SplashScreen, shouldShowSplash } from './components/SplashScreen';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TrainerModal } from './components/TrainerModal';
 import { TrainersSection } from './components/TrainersSection';
@@ -45,6 +46,7 @@ export function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [splashActive, setSplashActive] = useState(() => shouldShowSplash());
   const [selectedTrainerId, setSelectedTrainerId] = useState<TrainerId | null>(
     null,
   );
@@ -151,7 +153,10 @@ export function App() {
 
         <main>
           {/* Steps 1 & 2: Hero + About + Programs + Ladies Safe Zone */}
-          <Hero status={status} pauseAutoSlide={anyModalOpen || mobileMenuOpen} />
+          <Hero
+            status={status}
+            pauseAutoSlide={anyModalOpen || mobileMenuOpen || splashActive}
+          />
 
           <section
             aria-label="About and Fitness Programs"
@@ -191,8 +196,11 @@ export function App() {
         </main>
 
         <Footer onOpenOwner={() => navigateTo('/owner')} />
-        <WhatsAppFab hidden={anyModalOpen} />
+        <WhatsAppFab hidden={anyModalOpen || splashActive} />
       </div>
+
+      {/* Branded 2-second Intro Splash Screen (once per tab session, never on /owner or print) */}
+      <SplashScreen onActiveChange={setSplashActive} />
 
       {/* Modals (outside #app-shell so printable Paper Slip renders cleanly alone) */}
       <AboutModal

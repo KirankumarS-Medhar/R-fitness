@@ -102,6 +102,23 @@ html[lang="kn"] .heading-display {
   background: #3f3f46;
 }
 
+/* Branded Splash Screen 2-second gold progress bar */
+@keyframes splash-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.splash-progress-bar {
+  transform-origin: left center;
+  animation-name: splash-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
 /* Hero active tab auto-advance progress bar */
 @keyframes hero-tab-progress {
   from {

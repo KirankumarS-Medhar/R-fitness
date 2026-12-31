@@ -53,9 +53,11 @@ export interface HeroSlide {
   headlineTop: LocalizedText;
   headlineAccent: LocalizedText;
   subtext: LocalizedText;
-  image: string;
-  objectPositionMobile: string;
-  objectPositionDesktop: string;
+  desktopImage: string;
+  mobileImage: string;
+  desktopObjectPosition: string;
+  mobileObjectPosition: string;
+  mobileAspect: string;
   primaryCta: LocalizedText;
   primaryHref: string;
   secondaryCta: LocalizedText;
@@ -103,7 +105,7 @@ export interface TransformationStory {
 }
 
 import {
-  HERO_OBJECT_POSITION,
+  HERO_SLIDE_ASSETS,
   PROGRAM_IMAGES,
   SITE_ASSETS,
   TRAINER_OBJECT_POSITION,
@@ -195,9 +197,7 @@ export const HERO_COPY = {
         en: 'Strength. Discipline. Transformation.',
         kn: 'ಶಕ್ತಿ. ಶಿಸ್ತು. ಪರಿವರ್ತನೆ.',
       },
-      image: SITE_ASSETS.heroAthlete,
-      objectPositionMobile: HERO_OBJECT_POSITION.mobile,
-      objectPositionDesktop: HERO_OBJECT_POSITION.desktop,
+      ...HERO_SLIDE_ASSETS['01'],
       primaryCta: { en: 'START YOUR JOURNEY', kn: 'ನಿಮ್ಮ ಪಯಣ ಆರಂಭಿಸಿ' },
       primaryHref: '#membership',
       secondaryCta: { en: 'EXPLORE PROGRAMS', kn: 'ತರಬೇತಿಗಳನ್ನು ನೋಡಿ' },
@@ -212,9 +212,7 @@ export const HERO_COPY = {
         en: 'Dedicated workout floor with comfort, privacy, and coach guidance.',
         kn: 'ಆರಾಮ, ಖಾಸಗಿತನ ಮತ್ತು ತರಬೇತುದಾರರ ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ಪ್ರತ್ಯೇಕ ವ್ಯಾಯಾಮ ಸ್ಥಳ.',
       },
-      image: SITE_ASSETS.ladiesZone,
-      objectPositionMobile: 'center 22%',
-      objectPositionDesktop: '74% 18%',
+      ...HERO_SLIDE_ASSETS['02'],
       primaryCta: { en: 'ENQUIRE ON WHATSAPP', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ' },
       primaryHref: buildWhatsAppUrl(
         'Hello R FITNESS Harihar! I would like details about the Separate Safe Workout Area for Women and timings.',
@@ -231,9 +229,7 @@ export const HERO_COPY = {
         en: 'Trusted across 900 Google Reviews · PB Rd, Opp. SBI Bank.',
         kn: '900 ಗೂಗಲ್ ವಿಮರ್ಶೆಗಳ ವಿಶ್ವಾಸ · ಪಿ.ಬಿ. ರಸ್ತೆ, ಎಸ್.ಬಿ.ಐ ಬ್ಯಾಂಕ್ ಎದುರು.',
       },
-      image: SITE_ASSETS.aboutGym,
-      objectPositionMobile: 'center center',
-      objectPositionDesktop: '68% 45%',
+      ...HERO_SLIDE_ASSETS['03'],
       primaryCta: { en: 'START YOUR JOURNEY', kn: 'ನಿಮ್ಮ ಪಯಣ ಆರಂಭಿಸಿ' },
       primaryHref: '#membership',
       secondaryCta: { en: 'ABOUT R FITNESS', kn: 'ನಮ್ಮ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ' },

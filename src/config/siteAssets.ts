@@ -13,19 +13,23 @@
 
 export const SITE_ASSETS = {
   /**
-   * Optional brand logo PNG (transparent background preferred).
-   * If missing or unreadable, Header automatically falls back to the
-   * crisp bold italic gold "R" + white "FITNESS" wordmark.
+   * Exact brand logo PNG on solid pure white #FFFFFF background
+   * (preserve white background — do NOT strip/blend, or jet-black crest details vanish on #08080A).
+   * If missing or unreadable, Header/Footer fall back to the sharp bold italic wordmark.
    */
   gymLogo: '/images/logo.png',
 
-  /** Hero background — muscular athlete lifting heavy dumbbells */
+  /** Dedicated desktop 16:9 & zero-cutoff mobile hero slides */
+  heroSlide1: '/images/hero-slide-1.jpg',
+  heroSlide1Mobile: '/images/hero-slide-1-mobile.jpg',
+  heroSlide2: '/images/hero-slide-2.jpg',
+  heroSlide2Mobile: '/images/hero-slide-2-mobile.jpg',
+  heroSlide3: '/images/hero-slide-3.jpg',
+  heroSlide3Mobile: '/images/hero-slide-3-mobile.jpg',
+
+  /** Legacy/secondary visuals preserved for About & Ladies Safe Zone sections */
   heroAthlete: '/images/hero-athlete.jpg',
-
-  /** Secondary hero slide visual (women's safe zone) */
   ladiesZone: '/images/ladies-zone.jpg',
-
-  /** About section — dark modern gym floor, racks & dumbbells */
   aboutGym: '/images/about-gym.jpg',
 
   /** Five core Fitness Programs */
@@ -56,13 +60,32 @@ export const SITE_ASSETS = {
 } as const;
 
 /**
- * Configurable focal framing for the hero image so the athlete's face,
- * physique, and dumbbells stay cleanly framed across devices.
- * Adjust these percentages if replacing `public/images/hero-athlete.jpg`.
+ * Per-slide responsive framing config for the zero-cutoff hero banner.
+ * Desktop uses full 16:9 images with dark negative space built in on the left;
+ * Mobile uses smart-cropped `-mobile.jpg` assets matching their natural aspect ratio.
  */
-export const HERO_OBJECT_POSITION = {
-  mobile: '58% 16%',
-  desktop: '68% 18%',
+export const HERO_SLIDE_ASSETS = {
+  '01': {
+    desktopImage: SITE_ASSETS.heroSlide1,
+    mobileImage: SITE_ASSETS.heroSlide1Mobile,
+    desktopObjectPosition: 'right center',
+    mobileObjectPosition: 'center center',
+    mobileAspect: '1100 / 945',
+  },
+  '02': {
+    desktopImage: SITE_ASSETS.heroSlide2,
+    mobileImage: SITE_ASSETS.heroSlide2Mobile,
+    desktopObjectPosition: 'right center',
+    mobileObjectPosition: 'center center',
+    mobileAspect: '1100 / 869',
+  },
+  '03': {
+    desktopImage: SITE_ASSETS.heroSlide3,
+    mobileImage: SITE_ASSETS.heroSlide3Mobile,
+    desktopObjectPosition: 'right center',
+    mobileObjectPosition: 'center center',
+    mobileAspect: '1100 / 848',
+  },
 } as const;
 
 /**

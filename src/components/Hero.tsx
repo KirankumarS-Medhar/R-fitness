@@ -16,7 +16,12 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
   const { lang, t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [timerSeed, setTimerSeed] = useState(0);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [mobileFallback, setMobileFallback] = useState<Record<string, boolean>>(
+    {},
+  );
+  const [desktopFailed, setDesktopFailed] = useState<Record<string, boolean>>(
+    {},
+  );
   const [isHovered, setIsHovered] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
   const [isFocusedInside, setIsFocusedInside] = useState(false);
@@ -28,11 +33,13 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
   const slide = slides[activeIndex];
   const isExternalPrimary = slide.primaryHref.startsWith('http');
 
-  // Preload all 3 hero slide images so transitions never flash black
+  // Preload viewport-appropriate hero slide images so transitions never flash black
   useEffect(() => {
+    const isDesktop =
+      typeof window !== 'undefined' && window.innerWidth >= 1024;
     for (const s of slides) {
       const img = new Image();
-      img.src = s.image;
+      img.src = isDesktop ? s.desktopImage : s.mobileImage;
     }
   }, [slides]);
 
@@ -63,13 +70,16 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
     isDocHidden ||
     prefersReducedMotion;
 
-  const selectSlide = useCallback((idx: number) => {
-    const normalized = (idx + slides.length) % slides.length;
-    setActiveIndex(normalized);
-    setTimerSeed((prev) => prev + 1);
-  }, [slides.length]);
+  const selectSlide = useCallback(
+    (idx: number) => {
+      const normalized = (idx + slides.length) % slides.length;
+      setActiveIndex(normalized);
+      setTimerSeed((prev) => prev + 1);
+    },
+    [slides.length],
+  );
 
-  // Automatic rotation timer (resets cleanly on manual switch)
+  // Automatic rotation timer (starts fresh after splash & resets cleanly on manual switch)
   useEffect(() => {
     if (isPaused) return;
     const id = window.setTimeout(() => {
@@ -106,10 +116,10 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
 
   const getAlt = (id: '01' | '02' | '03') =>
     id === '02'
-      ? 'Women training in R FITNESS dedicated safe workout area'
+      ? 'Indian female coach and client training with dumbbells in R FITNESS safe zone'
       : id === '03'
-        ? 'R FITNESS Harihar modern dark gym floor'
-        : 'Athlete lifting heavy dumbbells at R FITNESS Harihar';
+        ? 'R FITNESS Harihar modern gym interior with power rack, barbell, benches, and treadmills'
+        : 'R FITNESS Harihar owner curling heavy matte-black dumbbells';
 
   const renderTabs = (extraClass: string) => (
     <div
@@ -148,7 +158,7 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
               {t(item.tabLabel)}
             </span>
 
-            {/* Track background */}
+            {/* Progress Bar Track */}
             <span
               aria-hidden="true"
               className="absolute right-0 bottom-0 left-0 h-[2px] overflow-hidden bg-[#262629]"
@@ -158,7 +168,7 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
                   <span className="block h-full w-full bg-[#F5C518]" />
                 ) : (
                   <span
-                    key={`${activeIndex}-${timerSeed}`}
+                    key={`${activeIndex}-${timerSeed}-${pauseAutoSlide ? 'p' : 'r'}`}
                     className="hero-tab-progress-bar block h-full w-full bg-[#F5C518]"
                     style={{
                       animationDuration: `${AUTO_SLIDE_MS}ms`,
@@ -192,35 +202,41 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
         touchStartRef.current = null;
       }}
       style={{ touchAction: 'pan-y' }}
-      className="relative isolate flex w-full flex-col overflow-hidden bg-[#08080A] lg:min-h-[calc(100svh-72px)] lg:max-h-[820px] lg:justify-between"
+      className="relative isolate flex w-full flex-col overflow-hidden bg-[#08080A] lg:h-[min(86vh,780px)] lg:min-h-[600px] lg:justify-between"
     >
-      {/* Mobile (< lg): Tightened unobstructed top image band with crossfade */}
-      <div className="relative h-[34vh] min-h-[240px] max-h-[340px] w-full overflow-hidden bg-[#141416] lg:hidden">
+      {/* Mobile (< lg): Zero-cutoff natural-aspect container with object-contain */}
+      <div
+        className="relative mx-auto w-full max-w-[540px] max-h-[420px] overflow-hidden bg-[#08080A] lg:hidden"
+        style={{ aspectRatio: slide.mobileAspect }}
+      >
         {slides.map((item, idx) => {
           const visible = idx === activeIndex;
-          if (failedImages[item.image]) return null;
+          const useFallback = Boolean(mobileFallback[item.id]);
+          const src = useFallback ? item.desktopImage : item.mobileImage;
           return (
             <img
-              key={`mob-${item.id}`}
-              src={item.image}
+              key={`mob-${item.id}-${useFallback ? 'fb' : 'nat'}`}
+              src={src}
               alt={getAlt(item.id)}
               aria-hidden={!visible}
               loading="eager"
               fetchPriority={item.id === '01' ? 'high' : 'auto'}
-              onError={() =>
-                setFailedImages((prev) => ({ ...prev, [item.image]: true }))
-              }
-              className={`absolute inset-0 h-full w-full object-cover brightness-[0.94] contrast-[1.06] transition-opacity duration-500 ease-out ${
+              onError={() => {
+                if (!useFallback) {
+                  setMobileFallback((prev) => ({ ...prev, [item.id]: true }));
+                }
+              }}
+              className={`absolute inset-0 h-full w-full bg-[#08080A] object-contain transition-opacity duration-500 ease-out ${
                 visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
-              style={{ objectPosition: item.objectPositionMobile }}
+              style={{ objectPosition: item.mobileObjectPosition }}
             />
           );
         })}
-        {/* Subtle bottom-edge blend only so faces/heads stay completely clear */}
+        {/* Very soft bottom fade into solid #08080A */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#08080A] to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#08080A] to-transparent"
         />
       </div>
 
@@ -229,62 +245,58 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
         {renderTabs('w-full border-b border-[#262629]/80 pb-2.5')}
       </div>
 
-      {/* Desktop (lg+): Preloaded crossfading asymmetric full-bleed photos */}
-      <div className="pointer-events-none absolute inset-0 -z-20 hidden bg-[#141416] lg:block">
+      {/* Desktop (lg+): Vivid 16:9 zero-cutoff images anchored right on #08080A */}
+      <div className="pointer-events-none absolute inset-0 -z-20 hidden bg-[#08080A] lg:block">
         {slides.map((item, idx) => {
           const visible = idx === activeIndex;
-          if (failedImages[item.image]) return null;
+          if (desktopFailed[item.id]) return null;
           return (
             <img
               key={`desk-${item.id}`}
-              src={item.image}
+              src={item.desktopImage}
               alt={getAlt(item.id)}
               aria-hidden={!visible}
               loading="eager"
               fetchPriority={item.id === '01' ? 'high' : 'auto'}
               onError={() =>
-                setFailedImages((prev) => ({ ...prev, [item.image]: true }))
+                setDesktopFailed((prev) => ({ ...prev, [item.id]: true }))
               }
-              className={`absolute inset-0 h-full w-full object-cover brightness-[0.9] contrast-[1.07] transition-opacity duration-700 ease-out ${
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ease-out ${
                 visible ? 'opacity-100' : 'opacity-0'
               }`}
-              style={{ objectPosition: item.objectPositionDesktop }}
+              style={{ objectPosition: item.desktopObjectPosition }}
             />
           );
         })}
       </div>
 
-      {/* Desktop calibrated directional scrims */}
+      {/* Gentle left-edge blend + subtle bottom fade ONLY (keeps right photography bright & vivid) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#08080A] via-[#08080A]/84 via-[46%] to-[#08080A]/10 lg:block"
+        className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[44%] bg-gradient-to-r from-[#08080A]/85 via-[#08080A]/30 to-transparent lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-28 bg-gradient-to-t from-[#08080A] to-transparent lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-20 bg-gradient-to-b from-[#08080A]/55 to-transparent lg:block"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-20 bg-gradient-to-t from-[#08080A] to-transparent lg:block"
       />
 
       {/* Desktop Vertical Edge Tagline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-6 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 lg:flex xl:right-8"
+        className="pointer-events-none absolute top-1/2 right-5 z-10 hidden -translate-y-1/2 flex-col items-center gap-3 xl:right-7 xl:flex"
       >
-        <span className="h-14 w-[1px] bg-[#F5C518]/80" />
-        <span className="writing-vertical-rl text-[10px] font-semibold tracking-[0.28em] text-[#D4D4D8] uppercase">
+        <span className="h-12 w-[1px] bg-[#F5C518]/80" />
+        <span className="writing-vertical-rl text-[10px] font-semibold tracking-[0.28em] text-[#E4E4E7] uppercase drop-shadow">
           {t(HERO_COPY.verticalTaglineTop)}
           <span className="mx-2 text-[#F5C518]">/</span>
           {t(HERO_COPY.verticalTaglineBottom)}
         </span>
-        <span className="h-14 w-[1px] bg-[#F5C518]/80" />
+        <span className="h-12 w-[1px] bg-[#F5C518]/80" />
       </div>
 
-      {/* Content Block */}
-      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center bg-[#08080A] px-4 pt-4 pb-8 sm:px-6 lg:bg-transparent lg:px-10 lg:py-16">
-        <div className="max-w-[600px] xl:max-w-[640px]">
+      {/* Content Block — strictly inside dark left zone on desktop */}
+      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center bg-[#08080A] px-4 pt-4 pb-8 sm:px-6 lg:bg-transparent lg:px-10 lg:py-12">
+        <div className="max-w-[520px] xl:max-w-[560px]">
           {/* Live IST Status Pill + Clickable Google Rating Badge */}
           <div className="mb-3.5 flex flex-wrap items-center gap-2 sm:mb-5 sm:gap-2.5">
             <div
@@ -332,8 +344,8 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
           <h1
             className={`heading-display tracking-tight transition-opacity duration-300 ${
               lang === 'kn'
-                ? 'text-[30px] sm:text-[42px] lg:text-[54px]'
-                : 'text-[42px] sm:text-[60px] lg:text-[80px] xl:text-[88px]'
+                ? 'text-[30px] sm:text-[42px] lg:text-[48px] xl:text-[54px]'
+                : 'text-[42px] sm:text-[58px] lg:text-[72px] xl:text-[82px]'
             }`}
           >
             <span className="block text-white">{t(slide.headlineTop)}</span>
@@ -343,12 +355,12 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
           </h1>
 
           {/* Concise Subtext */}
-          <p className="mt-3 max-w-[480px] text-[14.5px] leading-relaxed text-[#D4D4D8] sm:mt-4 sm:text-[16.5px]">
+          <p className="mt-3 max-w-[440px] text-[14.5px] leading-relaxed text-[#D4D4D8] sm:mt-4 sm:text-[16px]">
             {t(slide.subtext)}
           </p>
 
           {/* Primary + Secondary CTAs */}
-          <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center sm:gap-4">
+          <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center sm:gap-3.5">
             <a
               href={slide.primaryHref}
               target={isExternalPrimary ? '_blank' : undefined}
