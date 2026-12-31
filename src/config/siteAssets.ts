@@ -27,10 +27,13 @@ export const SITE_ASSETS = {
   heroSlide3: '/images/hero-slide-3.jpg',
   heroSlide3Mobile: '/images/hero-slide-3-mobile.jpg',
 
-  /** Legacy/secondary visuals preserved for About & Ladies Safe Zone sections */
+  /**
+   * Lower-section visuals aligned with the crisp brand hero photography.
+   * (Old `about-gym.jpg` & `ladies-zone.jpg` files remain untouched on disk if ever needed.)
+   */
   heroAthlete: '/images/hero-athlete.jpg',
-  ladiesZone: '/images/ladies-zone.jpg',
-  aboutGym: '/images/about-gym.jpg',
+  ladiesZone: '/images/hero-slide-2-mobile.jpg',
+  aboutGym: '/images/hero-slide-3-mobile.jpg',
 
   /** Five core Fitness Programs */
   programStrength: '/images/program-strength.jpg',

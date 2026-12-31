@@ -171,6 +171,11 @@ export const NAV_COPY = {
 } as const;
 
 export const HERO_COPY = {
+  // Confirm final wording with gym owner before live launch; can switch to "#1 Gym" / "ನಂ. 1 ಜಿಮ್" if verified/preferred.
+  topRatedBadge: {
+    en: '#1 RATED IN HARIHAR',
+    kn: 'ಹರಿಹರದ ನಂ. 1 ರೇಟೆಡ್ ಜಿಮ್',
+  },
   trustBadge: {
     en: '4.9★ · 900 Reviews · Harihar',
     kn: '4.9★ · 900 ವಿಮರ್ಶೆಗಳು · ಹರಿಹರ',
@@ -226,8 +231,8 @@ export const HERO_COPY = {
       headlineTop: { en: '4.9★ RATED IN', kn: 'ಹರಿಹರದಲ್ಲಿ 4.9★' },
       headlineAccent: { en: 'HARIHAR.', kn: 'ರೇಟಿಂಗ್ ಪಡೆದ ಜಿಮ್.' },
       subtext: {
-        en: 'Trusted across 900 Google Reviews · PB Rd, Opp. SBI Bank.',
-        kn: '900 ಗೂಗಲ್ ವಿಮರ್ಶೆಗಳ ವಿಶ್ವಾಸ · ಪಿ.ಬಿ. ರಸ್ತೆ, ಎಸ್.ಬಿ.ಐ ಬ್ಯಾಂಕ್ ಎದುರು.',
+        en: 'Harihar’s #1 rated gym across 900 Google Reviews · PB Rd, Opp. SBI Bank.',
+        kn: '900 ಗೂಗಲ್ ವಿಮರ್ಶೆಗಳೊಂದಿಗೆ ಹರಿಹರದ ನಂ. 1 ರೇಟೆಡ್ ಜಿಮ್ · ಪಿ.ಬಿ. ರಸ್ತೆ, ಎಸ್.ಬಿ.ಐ ಬ್ಯಾಂಕ್ ಎದುರು.',
       },
       ...HERO_SLIDE_ASSETS['03'],
       primaryCta: { en: 'START YOUR JOURNEY', kn: 'ನಿಮ್ಮ ಪಯಣ ಆರಂಭಿಸಿ' },
@@ -239,12 +244,15 @@ export const HERO_COPY = {
 } as const;
 
 export const ABOUT_COPY = {
-  eyebrow: { en: 'ABOUT R FITNESS', kn: 'ಆರ್ ಫಿಟ್‌ನೆಸ್ ಬಗ್ಗೆ' },
+  eyebrow: {
+    en: 'ABOUT R FITNESS · #1 RATED (4.9★)',
+    kn: 'ಆರ್ ಫಿಟ್‌ನೆಸ್ · ಹರಿಹರದ ನಂ. 1 ರೇಟೆಡ್ (4.9★)',
+  },
   headlineTop: { en: 'MORE THAN A', kn: 'ಇದು ಕೇವಲ' },
   headlineAccent: { en: 'FITNESS CLUB.', kn: 'ಜಿಮ್ ಮಾತ್ರವಲ್ಲ.' },
   intro: {
-    en: 'Located on PB Rd, Opp. SBI Bank in Harihar, R FITNESS pairs well-maintained strength and cardio equipment with hands-on personal trainer guidance across dual morning and evening shifts — including a separate, safe workout area dedicated to women.',
-    kn: 'ಹರಿಹರದ ಪಿ.ಬಿ. ರಸ್ತೆ, ಎಸ್.ಬಿ.ಐ ಬ್ಯಾಂಕ್ ಎದುರು ಇರುವ ಆರ್ ಫಿಟ್‌ನೆಸ್‌ನಲ್ಲಿ ಉತ್ತಮವಾಗಿ ನಿರ್ವಹಿಸಲಾದ ಉಪಕರಣಗಳು, ವೈಯಕ್ತಿಕ ತರಬೇತುದಾರರ ಮಾರ್ಗದರ್ಶನ ಹಾಗೂ ಬೆಳಗ್ಗೆ–ಸಂಜೆ ಎರಡು ಶಿಫ್ಟ್‌ಗಳಿವೆ. ಮಹಿಳೆಯರಿಗಾಗಿ ಪ್ರತ್ಯೇಕ ಹಾಗೂ ಸುರಕ್ಷಿತ ವ್ಯಾಯಾಮ ವಿಭಾಗವಿದೆ.',
+    en: 'Rated 4.9★ across 900 Google Reviews on PB Rd, Opp. SBI Bank in Harihar, R FITNESS pairs spotless strength and cardio equipment with hands-on personal trainer guidance across dual morning and evening shifts — including a separate, safe workout area dedicated to women.',
+    kn: 'ಹರಿಹರದ ಪಿ.ಬಿ. ರಸ್ತೆ, ಎಸ್.ಬಿ.ಐ ಬ್ಯಾಂಕ್ ಎದುರು 900 ಗೂಗಲ್ ವಿಮರ್ಶೆಗಳಲ್ಲಿ 4.9★ ರೇಟಿಂಗ್ ಪಡೆದಿರುವ ಆರ್ ಫಿಟ್‌ನೆಸ್‌ನಲ್ಲಿ ಉತ್ತಮ ಉಪಕರಣಗಳು, ವೈಯಕ್ತಿಕ ತರಬೇತುದಾರರ ಮಾರ್ಗದರ್ಶನ ಹಾಗೂ ಬೆಳಗ್ಗೆ–ಸಂಜೆ ಎರಡು ಶಿಫ್ಟ್‌ಗಳಿವೆ. ಮಹಿಳೆಯರಿಗಾಗಿ ಪ್ರತ್ಯೇಕ ಹಾಗೂ ಸುರಕ್ಷಿತ ವ್ಯಾಯಾಮ ವಿಭಾಗವಿದೆ.',
   },
   knowMore: { en: 'KNOW MORE', kn: 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ' },
   stats: [

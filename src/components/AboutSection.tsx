@@ -38,9 +38,9 @@ export function AboutSection({ onKnowMore }: AboutSectionProps) {
           <div className="relative aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[340px]">
             <img
               src={SITE_ASSETS.aboutGym}
-              alt="R FITNESS Harihar modern dark gym floor and dumbbell racks"
+              alt="R FITNESS Harihar spotless modern gym interior with power rack, barbell, and dumbbells"
               loading="lazy"
-              className="about-slant-clip h-full w-full object-cover object-center contrast-[1.06] brightness-[0.9]"
+              className="about-slant-clip h-full w-full object-cover object-center"
             />
             <div
               aria-hidden="true"
@@ -214,12 +214,12 @@ export function LadiesSafeZoneStrip() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
           {/* Thumbnail */}
-          <div className="relative h-36 w-full shrink-0 overflow-hidden bg-[#08080A] sm:h-20 sm:w-28">
+          <div className="relative h-44 w-full shrink-0 overflow-hidden bg-[#08080A] sm:h-24 sm:w-32">
             <img
               src={SITE_ASSETS.ladiesZone}
-              alt="Confident woman working out in R FITNESS separate ladies safe zone"
+              alt="Indian female coach and client training together in R FITNESS separate ladies safe zone"
               loading="lazy"
-              className="h-full w-full object-cover object-[center_20%]"
+              className="h-full w-full object-cover object-top"
             />
           </div>
 

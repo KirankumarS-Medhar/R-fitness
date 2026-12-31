@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ExternalLink, Star } from 'lucide-react';
+import { ArrowRight, Award, ExternalLink, Star } from 'lucide-react';
 import { GYM_INFO, HERO_COPY } from '../config/siteData';
 import { useLanguage } from '../context/LanguageContext';
 import type { GymStatus } from '../utils/gymHours';
@@ -297,7 +297,18 @@ export function Hero({ status, pauseAutoSlide = false }: HeroProps) {
       {/* Content Block — strictly inside dark left zone on desktop */}
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center bg-[#08080A] px-4 pt-4 pb-8 sm:px-6 lg:bg-transparent lg:px-10 lg:py-12">
         <div className="max-w-[520px] xl:max-w-[560px]">
-          {/* Live IST Status Pill + Clickable Google Rating Badge */}
+          {/* #1 Rated Badge (Slide 01) + Live IST Status Pill + Clickable Google Rating Badge */}
+          {slide.id === '01' && (
+            <div className="mb-2.5 flex">
+              <span className="inline-flex max-w-full items-center gap-1.5 border border-[#F5C518]/80 bg-[#F5C518]/12 px-2.5 py-1 text-[10.5px] font-extrabold tracking-[0.12em] uppercase text-[#F5C518] sm:px-3 sm:text-[11px]">
+                <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className={lang === 'kn' ? 'normal-case tracking-normal text-[12px] font-bold' : ''}>
+                  {t(HERO_COPY.topRatedBadge)}
+                </span>
+              </span>
+            </div>
+          )}
+
           <div className="mb-3.5 flex flex-wrap items-center gap-2 sm:mb-5 sm:gap-2.5">
             <div
               role="status"

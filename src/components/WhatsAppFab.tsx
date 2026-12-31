@@ -59,7 +59,7 @@ export function WhatsAppFab({ hidden = false }: WhatsAppFabProps) {
       aria-label={t(WHATSAPP_FAB_COPY.aria)}
       tabIndex={hideAtHeroMobile ? -1 : 0}
       aria-hidden={hideAtHeroMobile}
-      className={`no-print fixed right-3.5 bottom-3.5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F5C518] bg-[#08080A]/95 text-[#F5C518] shadow-md shadow-black/70 transition-all duration-200 hover:bg-[#F5C518] hover:text-[#08080A] sm:right-6 sm:bottom-6 sm:h-12 sm:w-auto sm:gap-2 sm:rounded-none sm:px-4 sm:opacity-100 sm:pointer-events-auto sm:translate-y-0 ${
+      className={`no-print fixed right-3 bottom-3 z-30 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5C518]/80 bg-[#08080A]/85 text-[#F5C518] shadow-md shadow-black/60 backdrop-blur-sm transition-all duration-200 hover:bg-[#F5C518] hover:text-[#08080A] sm:right-6 sm:bottom-6 sm:h-12 sm:w-12 sm:opacity-100 sm:pointer-events-auto sm:translate-y-0 ${
         hideAtHeroMobile
           ? 'opacity-0 pointer-events-none translate-y-2'
           : 'opacity-100 pointer-events-auto translate-y-0'
@@ -70,7 +70,7 @@ export function WhatsAppFab({ hidden = false }: WhatsAppFabProps) {
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
-        className="h-4.5 w-4.5 shrink-0 sm:h-5 sm:w-5"
+        className="h-4.5 w-4.5 shrink-0 sm:h-5.5 sm:w-5.5"
       >
         <path
           d="M12 2.25A9.75 9.75 0 0 0 3.55 16.9L2.25 21.75l4.98-1.3A9.75 9.75 0 1 0 12 2.25Z"
@@ -84,9 +84,6 @@ export function WhatsAppFab({ hidden = false }: WhatsAppFabProps) {
           fill="currentColor"
         />
       </svg>
-      <span className="hidden text-[12px] font-bold tracking-[0.06em] uppercase sm:inline">
-        {t(WHATSAPP_FAB_COPY.label)}
-      </span>
     </a>
   );
 }
